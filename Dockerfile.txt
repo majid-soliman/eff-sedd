@@ -1,0 +1,10 @@
+FROM openjdk:21
+
+WORKDIR /app
+COPY . /app
+
+RUN ./mvnw  -B -DskipTests clean package
+
+EXPOSE 8082
+
+CMD ["java", "-jar", "target/efssah-SEDD-0.0.1-SNAPSHOT.jar"]
